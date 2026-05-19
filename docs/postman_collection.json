@@ -1,0 +1,65 @@
+{
+  "info": {
+    "name": "Notification Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Bulk SMS (marketing)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"channel\": \"sms\",\n  \"message\": \"Sale 50% this weekend\",\n  \"priority\": \"marketing\",\n  \"recipient_ids\": [\"user-1001\", \"user-1002\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/notifications/bulk"
+      }
+    },
+    {
+      "name": "Bulk Email (transactional)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"channel\": \"email\",\n  \"message\": \"Your access code is 482913\",\n  \"priority\": \"transactional\",\n  \"recipient_ids\": [\"user@example.com\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/notifications/bulk"
+      }
+    },
+    {
+      "name": "Subscriber notification history",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/subscribers/user-1001/notifications"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1"
+    }
+  ]
+}
